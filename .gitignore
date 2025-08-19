@@ -1,0 +1,19 @@
+﻿# ───── Node
+node_modules/
+npm-debug.log*
+yarn-error.log*
+.pnpm-store/
+
+# ───── Build / coverage / dist
+dist/
+build/
+coverage/
+
+# ───── Entorno / secretos
+.env
+.env.*.local
+
+# ───── Editor / SO
+.vscode/
+.DS_Store
+Thumbs.db
