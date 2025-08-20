@@ -1,0 +1,31 @@
+PROBAR LOGIN
+$login = @{ usuario = "admin"; password = "123456" } | ConvertTo-Json
+$resp  = Invoke-RestMethod -Method Post -Uri "http://localhost:3000/api/auth/login" -ContentType "application/json" -Body $login
+$token = $resp.token
+$headers = @{ Authorization = "Bearer $token" }
+$token.Length   # debería ser > 100
+
+
+OBTENER USUARIOS(GET)
+Invoke-RestMethod -Method Get "http://localhost:3000/api/users" -Headers $headers
+
+POST CREAR USUARIOS
+$body = @{
+  nombre   = "Luna"
+  usuario  = "lunaticaX"
+  email    = "lunaX@demo.com"
+  password = "123456"
+} | ConvertTo-Json
+
+Invoke-RestMethod -Method Post `
+  -Uri "http://localhost:3000/api/users" `
+  -ContentType "application/json" `
+  -Headers $headers `
+  -Body $body
+
+ADMIN
+POWER SHELL
+node -e "require('bcrypt').hash('123456',10).then(h=>console.log(h))"
+SQL
+INSERT INTO dbo.usuarios (nombre, usuario, password, email, fecha_creacion, usuario_creacion)
+VALUES ('Admin', 'admin', '<PEGA_AQUI_HASH>', 'admin@example.com', GETDATE(), 'system');
